@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
-import App from "../App.vue";
-import List from "../components/List.vue";
-import ShowDetails from "../components/ShowDetails.vue";
+import Home from "../views/Home.vue";
+import List from "../views/List.vue";
+import ShowDetails from "../views/ShowDetails.vue";
 
 const baseUrl = import.meta.env.VITE_BASE_URL
 console.log(baseUrl)
@@ -11,7 +11,12 @@ const routes = [
   {
     path: "/",
     name: "Home",
-    component: App,
+    component: Home,
+  },
+  {
+    path: "/about",
+    name: "About",
+    component: () => import('../views/About.vue'),
   },
   {
     path: "/list",
