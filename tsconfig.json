@@ -1,10 +1,4 @@
 {
-  "baseUrl": "./",
-  "paths": {
-    "@/*": [
-      "./src/*"
-    ]
-  },
   "compilerOptions": {
     "target": "ESNext",
     "useDefineForClassFields": true,
@@ -27,7 +21,8 @@
     "src/**/*.ts",
     "src/**/*.d.ts",
     "src/**/*.tsx",
-    "src/**/*.vue"
+    "src/**/*.vue",
+    "./src/@types/**/*.ts",
   ],
   "references": [
     {
