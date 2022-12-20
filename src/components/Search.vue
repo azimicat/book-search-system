@@ -1,3 +1,3 @@
 <template>
-  <h1>{{ msg }}</h1>
+  <p>this is search page.</p>
 </template>
