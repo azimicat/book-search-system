@@ -1,10 +1,9 @@
-<script setup lang='ts'>
-import HelloWorld from './components/HelloWorld.vue'
-import Header from './components/Header.vue'
-import Search from './components/Search.vue'
-</script>
-
 <template>
-  <Header />
-  <HelloWorld msg="hello world" />
+<div id='nav'>
+  <router-link v-bind:to="{name: 'Home'}">Home</router-link> |
+  <router-link v-bind:to="{name: 'About'}">About</router-link> |
+  <router-link v-bind:to="{name: 'List'}">List</router-link> |
+  <router-link v-bind:to="{name: 'Details'}">Details</router-link>
+</div>
+<router-view/>
 </template>
