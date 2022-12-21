@@ -1,5 +1,5 @@
 {
-  "name": "get-books-system",
+  "name": "book-search-system",
   "private": true,
   "version": "0.0.0",
   "type": "module",
