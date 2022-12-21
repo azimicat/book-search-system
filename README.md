@@ -4,6 +4,11 @@
 npm run build & npm run dev
 ```
 
+## お試し実行
+```
+npm run ts:esm -- path/hoge.ts
+```
+
 # 初回
 ```
 npm install
