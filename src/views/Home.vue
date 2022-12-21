@@ -1,4 +1,7 @@
 <template>
-    <h1>Home</h1>
-  <p>this is home page.</p>
+  <div class="main">
+    <img src="/src/assets/bookSearch.svg" alt="Home" style="width: 100px" />
+    <h1>Book Search System</h1>
+    <p>this is home page.</p>
+  </div>
 </template>
