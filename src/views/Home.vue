@@ -1,7 +1,24 @@
+<!--<script src="../frontend/home.ts"></script>-->
 <template>
-  <div class="main">
-    <img src="/src/assets/bookSearch.svg" alt="Home" style="width: 100px" />
-    <h1>Book Search System</h1>
-    <p>this is home page.</p>
+  <div id="main">
+    <Header />
+    <Search />
+    <Result />
+  </div>
+  <div>
+    <p>{{ search_type }}</p>
   </div>
 </template>
+
+<script>
+import Header from "../components/Header.vue";
+import Search from "../components/Search.vue";
+import Result from "../components/Result.vue";
+export default {
+  components: {
+    Header,
+    Search,
+    Result,
+  },
+};
+</script>
