@@ -32,6 +32,13 @@ interface GoogleBooksItem {
 
 interface OpenBDItem {
   summary: BookDetail;
+  onix: {
+    DescriptiveDetail: {
+      Contributor?: {
+        PersonName?: { content?: string };
+      }[];
+    };
+  };
 }
 
 export async function searchByTitle(query: string): Promise<SearchResult[]> {
@@ -97,5 +104,13 @@ export async function getBookByIsbn(isbn: string): Promise<BookDetail | null> {
     { params: { isbn, pretty: "" } },
   );
   const item = response.data[0];
-  return item ? item.summary : null;
+  if (!item) return null;
+
+  const contributors = item.onix.DescriptiveDetail.Contributor ?? [];
+  const author = contributors
+    .map((c) => c.PersonName?.content ?? "")
+    .filter(Boolean)
+    .join("、");
+
+  return { ...item.summary, author };
 }
