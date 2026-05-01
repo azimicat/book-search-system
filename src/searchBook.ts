@@ -108,7 +108,7 @@ export async function getBookByIsbn(isbn: string): Promise<BookDetail | null> {
 
   const contributors = item.onix.DescriptiveDetail.Contributor ?? [];
   const author = contributors
-    .map((c) => c.PersonName?.content ?? "")
+    .map((c) => (c.PersonName?.content ?? "").replace(/,\s*/g, " ").trim())
     .filter(Boolean)
     .join("、");
 
