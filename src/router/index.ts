@@ -1,38 +1,35 @@
-import { createRouter, createWebHistory } from "vue-router";
-import Home from "../views/Home.vue";
-import List from "../views/List.vue";
-import ShowDetails from "../views/ShowDetails.vue";
+import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
 
-const baseUrl = import.meta.env.VITE_BASE_URL
-console.log(baseUrl)
-
-// ルーティングテーブル
-const routes = [
+const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
     name: "Home",
-    component: Home,
+    component: () => import("../views/Home.vue"),
   },
   {
     path: "/about",
     name: "About",
-    component: () => import('../views/About.vue'),
+    component: () => import("../views/About.vue"),
   },
   {
     path: "/list",
     name: "List",
-    component: List,
+    component: () => import("../views/List.vue"),
   },
   {
     path: "/details",
     name: "Details",
-    component: ShowDetails,
+    component: () => import("../views/ShowDetails.vue"),
+  },
+  {
+    path: "/:pathMatch(.*)*",
+    name: "NotFound",
+    component: () => import("../components/404.vue"),
   },
 ];
 
-// ルーター
 const router = createRouter({
-  history: createWebHistory(baseUrl),
+  history: createWebHistory(import.meta.env.VITE_BASE_URL),
   routes,
 });
 
