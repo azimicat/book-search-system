@@ -112,5 +112,8 @@ export async function getBookByIsbn(isbn: string): Promise<BookDetail | null> {
     .filter(Boolean)
     .join("、");
 
-  return { ...item.summary, author };
+  const isbn13 = item.summary.isbn.replace(/-/g, "");
+  const cover = item.summary.cover || `https://cover.openbd.jp/${isbn13}.jpg`;
+
+  return { ...item.summary, author, cover };
 }
