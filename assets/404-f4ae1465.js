@@ -1,0 +1,1 @@
+import{_ as o}from"./_plugin-vue_export-helper-c27b6911.js";import{o as t,c,F as n,a as e}from"./index-90020bb9.js";const s={},r=e("h2",null,"NOT FOUND",-1),a=e("h3",null,"404",-1);function _(l,f){return t(),c(n,null,[r,a],64)}const i=o(s,[["render",_]]);export{i as default};
