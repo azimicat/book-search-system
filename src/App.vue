@@ -10,9 +10,7 @@ provide("homeResetSignal", homeResetSignal);
     <router-link :to="{ name: 'Home' }" @click="homeResetSignal++">
       <img src="/src/assets/bookSearch.svg" alt="Home" />
     </router-link>
-    <router-link :to="{ name: 'About' }">About</router-link> |
-    <router-link :to="{ name: 'List' }">List</router-link> |
-    <router-link :to="{ name: 'Details' }">Details</router-link>
+    <router-link :to="{ name: 'About' }">About</router-link>
   </div>
   <router-view v-slot="{ Component }">
     <keep-alive include="SearchBooks">

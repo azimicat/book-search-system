@@ -12,11 +12,6 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import("../views/About.vue"),
   },
   {
-    path: "/list",
-    name: "List",
-    component: () => import("../views/List.vue"),
-  },
-  {
     path: "/details",
     name: "Details",
     component: () => import("../views/ShowDetails.vue"),
