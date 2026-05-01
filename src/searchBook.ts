@@ -36,42 +36,55 @@ interface OpenBDItem {
 
 export async function searchByTitle(query: string): Promise<SearchResult[]> {
   const apiKey = import.meta.env.VITE_GOOGLE_BOOKS_API_KEY;
-  const params: Record<string, string | number> = {
+  const baseParams: Record<string, string | number> = {
     q: `intitle:${query}`,
     maxResults: 40,
     langRestrict: "ja",
   };
-  if (apiKey) params.key = apiKey;
+  if (apiKey) baseParams.key = apiKey;
 
   try {
-    const response = await axios.get(
-      "https://www.googleapis.com/books/v1/volumes",
-      { params }
+    // maxResults上限が40のため3回に分けて取得
+    const responses = await Promise.all(
+      [0, 40, 60].map((startIndex) =>
+        axios.get("https://www.googleapis.com/books/v1/volumes", {
+          params: { ...baseParams, startIndex },
+        })
+      )
     );
-    const items: GoogleBooksItem[] = response.data.items ?? [];
+    const items: GoogleBooksItem[] = responses.flatMap(
+      (r) => r.data.items ?? []
+    );
 
     return items
-      .filter((item) => ["BOOK", "MAGAZINE"].includes(item.volumeInfo.printType ?? ""))
+      .filter((item) =>
+        ["BOOK", "MAGAZINE"].includes(item.volumeInfo.printType ?? ""),
+      )
       .map((item) => {
         const info = item.volumeInfo;
         const isbn =
           info.industryIdentifiers?.find(
-            (id) => id.type === "ISBN_13" || id.type === "ISBN_10"
+            (id) => id.type === "ISBN_13" || id.type === "ISBN_10",
           )?.identifier ?? "";
         return {
           googleId: item.id,
           isbn,
           title: info.title ?? "",
-          author: info.authors?.map((a) => a.replace(/,/g, " ").trim()).join(", ") ?? "",
-          thumbnail: (info.imageLinks?.thumbnail ?? "").replace(/^http:\/\//, "https://"),
+          author:
+            info.authors?.map((a) => a.replace(/,/g, " ").trim()).join(", ") ??
+            "",
+          thumbnail: (info.imageLinks?.thumbnail ?? "").replace(
+            /^http:\/\//,
+            "https://",
+          ),
         };
       })
       .filter((book) => book.isbn !== "")
-      .slice(0, 30);
+      .slice(0, 100);
   } catch (err) {
     if (axios.isAxiosError(err) && err.response?.status === 429) {
       throw new Error(
-        "リクエスト制限に達しました。Google Books APIキーを .env に設定してください（VITE_GOOGLE_BOOKS_API_KEY）。"
+        "リクエスト制限に達しました。Google Books APIキーを .env に設定してください（VITE_GOOGLE_BOOKS_API_KEY）。",
       );
     }
     throw err;
@@ -81,7 +94,7 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
 export async function getBookByIsbn(isbn: string): Promise<BookDetail | null> {
   const response = await axios.get<(OpenBDItem | null)[]>(
     "https://api.openbd.jp/v1/get",
-    { params: { isbn } }
+    { params: { isbn } },
   );
   const item = response.data[0];
   return item ? item.summary : null;
