@@ -49,22 +49,41 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
       { params }
     );
     const items: GoogleBooksItem[] = response.data.items ?? [];
-    return items
+
+    // 書籍かつISBNありのものに絞る
+    const candidates = items
       .filter((item) => item.volumeInfo.printType === "BOOK")
       .map((item) => {
-      const info = item.volumeInfo;
-      const isbn =
-        info.industryIdentifiers?.find(
-          (id) => id.type === "ISBN_13" || id.type === "ISBN_10"
-        )?.identifier ?? "";
-      return {
-        googleId: item.id,
-        isbn,
-        title: info.title ?? "",
-        author: info.authors?.map((a) => a.replace(/,/g, " ").trim()).join(", ") ?? "",
-        thumbnail: (info.imageLinks?.thumbnail ?? "").replace(/^http:\/\//, "https://"),
-      };
-    });
+        const info = item.volumeInfo;
+        const isbn =
+          info.industryIdentifiers?.find(
+            (id) => id.type === "ISBN_13" || id.type === "ISBN_10"
+          )?.identifier ?? "";
+        return {
+          googleId: item.id,
+          isbn,
+          title: info.title ?? "",
+          author: info.authors?.map((a) => a.replace(/,/g, " ").trim()).join(", ") ?? "",
+          thumbnail: (info.imageLinks?.thumbnail ?? "").replace(/^http:\/\//, "https://"),
+        };
+      })
+      .filter((book) => book.isbn !== "");
+
+    if (candidates.length === 0) return [];
+
+    // openBD に収録されているものだけに絞る（一括取得）
+    const isbnList = candidates.map((b) => b.isbn).join(",");
+    const openBDRes = await axios.get<(OpenBDItem | null)[]>(
+      "https://api.openbd.jp/v1/get",
+      { params: { isbn: isbnList } }
+    );
+    const foundIsbns = new Set(
+      openBDRes.data
+        .filter((item): item is OpenBDItem => item !== null)
+        .map((item) => item.summary.isbn)
+    );
+
+    return candidates.filter((book) => foundIsbns.has(book.isbn));
   } catch (err) {
     if (axios.isAxiosError(err) && err.response?.status === 429) {
       throw new Error(
