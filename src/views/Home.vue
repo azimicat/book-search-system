@@ -36,7 +36,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
+import { defineComponent, ref, inject, watch, type Ref } from "vue";
 import { useRouter } from "vue-router";
 import { searchByTitle, type SearchResult } from "../searchBook";
 
@@ -63,6 +63,16 @@ export default defineComponent({
         isLoading.value = false;
       }
     };
+
+    const resetSearch = () => {
+      searchQuery.value = "";
+      results.value = [];
+      searched.value = false;
+      error.value = "";
+    };
+
+    const homeResetSignal = inject<Ref<number>>("homeResetSignal");
+    if (homeResetSignal) watch(homeResetSignal, resetSearch);
 
     const goToDetail = (book: SearchResult) => {
       if (!book.isbn) {
