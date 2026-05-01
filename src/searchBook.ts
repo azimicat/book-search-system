@@ -94,7 +94,7 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
 export async function getBookByIsbn(isbn: string): Promise<BookDetail | null> {
   const response = await axios.get<(OpenBDItem | null)[]>(
     "https://api.openbd.jp/v1/get",
-    { params: { isbn } },
+    { params: { isbn, pretty: "" } },
   );
   const item = response.data[0];
   return item ? item.summary : null;
