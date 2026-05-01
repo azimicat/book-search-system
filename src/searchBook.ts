@@ -80,10 +80,10 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
     const foundIsbns = new Set(
       openBDRes.data
         .filter((item): item is OpenBDItem => item !== null)
-        .map((item) => item.summary.isbn)
+        .map((item) => item.summary.isbn.replace(/-/g, ""))
     );
 
-    return candidates.filter((book) => foundIsbns.has(book.isbn));
+    return candidates.filter((book) => foundIsbns.has(book.isbn.replace(/-/g, "")));
   } catch (err) {
     if (axios.isAxiosError(err) && err.response?.status === 429) {
       throw new Error(
