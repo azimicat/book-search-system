@@ -78,7 +78,7 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
           isbn,
           title: info.title ?? "",
           author:
-            info.authors?.map((a) => a.replace(/,/g, " ").trim()).join(", ") ??
+            info.authors?.map((a) => a.replace(/,\s*/g, " ").trim()).join("、") ??
             "",
           thumbnail: (info.imageLinks?.thumbnail ?? "").replace(
             /^http:\/\//,
