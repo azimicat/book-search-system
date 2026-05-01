@@ -3,8 +3,8 @@
     <div v-if="isLoading">Loading...</div>
     <div v-else-if="error">{{ error }}</div>
     <div v-else-if="book" class="detail">
-      <img :src="book.cover" :alt="book.title" class="cover" @error="(e) => (e.target as HTMLImageElement).style.display = 'none'" />
       <h2>{{ book.title }}</h2>
+      <img :src="book.cover" :alt="book.title" class="cover" @error="(e) => (e.target as HTMLImageElement).style.display = 'none'" />
       <table>
         <tbody>
           <tr><th>著者</th><td>{{ book.author }}</td></tr>
