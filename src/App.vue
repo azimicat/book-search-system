@@ -7,5 +7,9 @@
     <router-link v-bind:to="{ name: 'List' }">List</router-link> |
     <router-link v-bind:to="{ name: 'Details' }">Details</router-link>
   </div>
-  <router-view />
+  <router-view v-slot="{ Component }">
+    <keep-alive include="SearchBooks">
+      <component :is="Component" />
+    </keep-alive>
+  </router-view>
 </template>
