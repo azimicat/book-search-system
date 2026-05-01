@@ -38,7 +38,7 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
   const apiKey = import.meta.env.VITE_GOOGLE_BOOKS_API_KEY;
   const params: Record<string, string | number> = {
     q: `intitle:${query}`,
-    maxResults: 20,
+    maxResults: 40,
     langRestrict: "ja",
   };
   if (apiKey) params.key = apiKey;
@@ -50,8 +50,7 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
     );
     const items: GoogleBooksItem[] = response.data.items ?? [];
 
-    // 書籍かつISBNありのものに絞る
-    const candidates = items
+    return items
       .filter((item) => item.volumeInfo.printType === "BOOK")
       .map((item) => {
         const info = item.volumeInfo;
@@ -67,23 +66,8 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
           thumbnail: (info.imageLinks?.thumbnail ?? "").replace(/^http:\/\//, "https://"),
         };
       })
-      .filter((book) => book.isbn !== "");
-
-    if (candidates.length === 0) return [];
-
-    // openBD に収録されているものだけに絞る（一括取得）
-    const isbnList = candidates.map((b) => b.isbn).join(",");
-    const openBDRes = await axios.get<(OpenBDItem | null)[]>(
-      "https://api.openbd.jp/v1/get",
-      { params: { isbn: isbnList } }
-    );
-    const foundIsbns = new Set(
-      openBDRes.data
-        .filter((item): item is OpenBDItem => item !== null)
-        .map((item) => item.summary.isbn.replace(/-/g, ""))
-    );
-
-    return candidates.filter((book) => foundIsbns.has(book.isbn.replace(/-/g, "")));
+      .filter((book) => book.isbn !== "")
+      .slice(0, 30);
   } catch (err) {
     if (axios.isAxiosError(err) && err.response?.status === 429) {
       throw new Error(
