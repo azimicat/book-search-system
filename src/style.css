@@ -2,7 +2,7 @@
   text-align: center;
 }
 
-#nav > a.router-link-active.router-link-exact-active > img {
+#nav img {
   width: 50px;
   vertical-align: bottom;
   margin-right: 0.5em;
