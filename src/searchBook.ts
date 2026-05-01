@@ -26,6 +26,7 @@ interface GoogleBooksItem {
     authors?: string[];
     imageLinks?: { thumbnail?: string };
     industryIdentifiers?: { type: string; identifier: string }[];
+    printType?: string;
   };
 }
 
@@ -48,7 +49,9 @@ export async function searchByTitle(query: string): Promise<SearchResult[]> {
       { params }
     );
     const items: GoogleBooksItem[] = response.data.items ?? [];
-    return items.map((item) => {
+    return items
+      .filter((item) => item.volumeInfo.printType === "BOOK")
+      .map((item) => {
       const info = item.volumeInfo;
       const isbn =
         info.industryIdentifiers?.find(
